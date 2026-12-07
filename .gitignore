@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Données téléchargées (LIVE) : non versionnées ; seul data/sample/ l'est
+data/raw/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
