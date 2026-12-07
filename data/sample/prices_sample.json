@@ -1,0 +1,12 @@
+{
+  "source": "Yahoo Finance (yfinance)",
+  "field": "Adj Close",
+  "tickers": [
+    "^GSPC",
+    "MSFT",
+    "GOOGL"
+  ],
+  "start": "2025-12-01",
+  "end_exclusive": "2026-12-01",
+  "downloaded_at_utc": "2026-12-07T14:57:59+00:00"
+}
