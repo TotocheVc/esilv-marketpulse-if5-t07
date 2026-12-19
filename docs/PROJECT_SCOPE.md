@@ -12,9 +12,9 @@
 | Membre | Compte GitHub | Développe | Relit |
 |---|---|---|---|
 | Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics, version finale | Graphique du dashboard, CI |
-| _Coéquipier 2, à compléter_ | _@..._ | Dashboard : graphique et indicateurs | Données, simplification, période et métrique, README |
-| _Coéquipier 3, à compléter_ | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics, tests du dashboard |
-| _Coéquipier 4, à compléter_ | _@..._ | CI, tests du dashboard, README | Structure, indicateurs, messages d'erreur, version finale |
+| Vishwaraj | _@..._ | Dashboard : graphique et indicateurs | Données, simplification, période et métrique, README |
+| Thomas | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics, tests du dashboard |
+| Victor | _@..._ | CI, tests du dashboard, README | Structure, indicateurs, messages d'erreur, version finale |
 
 Référent : _à compléter_. Le détail des tâches est dans [BACKLOG.md](BACKLOG.md).
 

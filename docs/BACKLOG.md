@@ -14,20 +14,20 @@ Une fois l'Issue créée, remplacer « à créer » par son numéro et compléte
 
 | Issue | Tâche | Développeur | Reviewer | Statut |
 |---|---|---|---|---|
-| à créer | Rédiger le cahier des charges initial | Dan (@rayzzen07) | Coéquipier 3 (relecture après merge, à faire) | Fait, PR #1 |
-| à créer | Initialiser la structure du dépôt | Dan (@rayzzen07) | Coéquipier 4 (relecture après merge, à faire) | Fait, PR #2 |
-| à créer | Couche données : acquisition Yahoo et normalisation | Dan (@rayzzen07) | Coéquipier 2 (relecture après merge, à faire) | Fait, PR #3 |
-| à créer | Analytics : comparer deux instruments au S&P 500 | Dan (@rayzzen07) | Coéquipier 3 (relecture après merge, à faire) | Fait, PR #4 |
-| à créer | Simplifier les couches données et analytics | Dan (@rayzzen07) | Coéquipier 2 | Branche prête, PR à ouvrir |
-| à créer | Compléter l'équipe et faire valider le cahier des charges | Dan (@rayzzen07) | Coéquipier 3 | À faire |
-| à créer | Dashboard : graphique des trois courbes | Coéquipier 2 | Dan (@rayzzen07) | À faire |
-| à créer | Dashboard : indicateurs de performance | Coéquipier 2 | Coéquipier 4 | À faire |
-| à créer | Dashboard : choix de la période et de la métrique | Coéquipier 3 | Coéquipier 2 | À faire |
-| à créer | Dashboard : source des données et messages d'erreur | Coéquipier 3 | Coéquipier 4 | À faire |
-| à créer | CI : contrôle qualité et tests à chaque PR | Coéquipier 4 | Dan (@rayzzen07) | À faire |
-| à créer | Tests du dashboard | Coéquipier 4 | Coéquipier 3 | À faire |
-| à créer | README : installation, lancement et limites | Coéquipier 4 | Coéquipier 2 | À faire |
-| à créer | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Coéquipier 4 | À faire |
+| #5 | Rédiger le cahier des charges initial | Dan (@rayzzen07) | Thomas (relecture après merge, à faire) | Fait, PR #1 |
+| #6 | Initialiser la structure du dépôt | Dan (@rayzzen07) | Victor (relecture après merge, à faire) | Fait, PR #2 |
+| #7 | Couche données : acquisition Yahoo et normalisation | Dan (@rayzzen07) | Vishwaraj (relecture après merge, à faire) | Fait, PR #3 |
+| #8 | Analytics : comparer deux instruments au S&P 500 | Dan (@rayzzen07) | Thomas (relecture après merge, à faire) | Fait, PR #4 |
+| #9 | Simplifier les couches données et analytics | Dan (@rayzzen07) | Vishwaraj | En review, PR #10 |
+| à créer | Compléter l'équipe et faire valider le cahier des charges | Dan (@rayzzen07) | Thomas | À faire |
+| à créer | Dashboard : graphique des trois courbes | Vishwaraj | Dan (@rayzzen07) | À faire |
+| à créer | Dashboard : indicateurs de performance | Vishwaraj | Victor | À faire |
+| à créer | Dashboard : choix de la période et de la métrique | Thomas | Vishwaraj | À faire |
+| à créer | Dashboard : source des données et messages d'erreur | Thomas | Victor | À faire |
+| à créer | CI : contrôle qualité et tests à chaque PR | Victor | Dan (@rayzzen07) | À faire |
+| à créer | Tests du dashboard | Victor | Thomas | À faire |
+| à créer | README : installation, lancement et limites | Victor | Vishwaraj | À faire |
+| à créer | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Victor | À faire |
 
 L'équipe compte quatre membres : chacun développe au moins deux tâches et en relit au moins deux.
 Si une tâche doit changer de responsable, on le note dans l'Issue et dans ce tableau.
