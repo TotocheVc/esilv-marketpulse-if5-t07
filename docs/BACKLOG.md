@@ -14,6 +14,10 @@ Une fois l'Issue créée, remplacer « à créer » par son numéro et compléte
 
 | Issue | Tâche | Développeur | Reviewer | Statut |
 |---|---|---|---|---|
+| à créer | Rédiger le cahier des charges initial | Dan (@rayzzen07) | Coéquipier 2 (relecture après merge, à faire) | Fait, PR #1 |
+| à créer | Initialiser la structure du dépôt | Dan (@rayzzen07) | Coéquipier 3 (relecture après merge, à faire) | Fait, PR #2 |
+| à créer | Couche données : acquisition Yahoo et normalisation | Dan (@rayzzen07) | Coéquipier 2 (relecture après merge, à faire) | Fait, PR #3 |
+| à créer | Analytics : comparer deux instruments au S&P 500 | Dan (@rayzzen07) | Coéquipier 3 (relecture après merge, à faire) | Fait, PR #4 |
 | à créer | Simplifier les couches données et analytics | Dan (@rayzzen07) | Coéquipier 2 | Branche prête, PR à ouvrir |
 | à créer | Compléter l'équipe et faire valider le cahier des charges | Dan (@rayzzen07) | Coéquipier 2 | À faire |
 | à créer | Dashboard : graphique des trois courbes | Coéquipier 2 | Dan (@rayzzen07) | À faire |
@@ -28,11 +32,64 @@ Une fois l'Issue créée, remplacer « à créer » par son numéro et compléte
 À deux, les tâches du coéquipier 3 sont partagées entre Dan et le coéquipier 2,
 et le reviewer est toujours l'autre personne.
 
-Le cahier des charges, la structure, les données et l'analytics (PR #1 à #4) ont été intégrés
-avant la mise en place de cette règle, sans Issue ni review. La première tâche
-permet de faire relire le code des données et de l'analytics.
+Les quatre premières tâches (PR #1 à #4) ont été intégrées avant la mise en place de cette
+règle, sans Issue ni review. Leurs Issues sont créées après coup pour garder une trace complète,
+et une relecture par un autre membre reste à faire.
 
 ## Détail des tâches
+
+### Rédiger le cahier des charges initial
+
+Issue créée après coup pour documenter un travail déjà intégré par la PR #1.
+
+**Objectif :** définir la question financière, les instruments et le périmètre avant de coder.
+
+- [x] indice `^GSPC`, instruments `MSFT` et `GOOGL` justifiés
+- [x] période, fréquence, champ de prix et gestion des dates manquantes
+- [x] KPI, maquette du dashboard, risques et exclusions
+
+**Fichiers :** `docs/PROJECT_SCOPE.md`.
+**Réalisée dans :** #1, mergée le 07/12/2026 sans review.
+
+### Initialiser la structure du dépôt
+
+Issue créée après coup pour documenter un travail déjà intégré par la PR #2.
+
+**Objectif :** partir d'une architecture simple et connue de toute l'équipe.
+
+- [x] dossiers `src/data`, `src/analytics`, `src/app`, `tests`, `scripts` et `.github/workflows`
+- [x] `.gitignore` et `requirements.txt`
+
+**Fichiers :** racine du dépôt, `src/`, `tests/`, `scripts/`.
+**Réalisée dans :** #2, mergée le 07/12/2026 sans review.
+
+### Couche données : acquisition Yahoo et normalisation
+
+Issue créée après coup pour documenter un travail déjà intégré par la PR #3.
+
+**Objectif :** obtenir les trois séries de prix dans un format commun.
+
+- [x] téléchargement des clôtures ajustées sur un an
+- [x] dates triées et sans doublon, prix invalides traités comme manquants
+- [x] échantillon hors ligne distingué des données LIVE
+- [x] tests sans appel à Internet
+
+**Fichiers :** `src/data/`, `scripts/download_data.py`, `data/sample/`, `tests/test_data_loader.py`.
+**Réalisée dans :** #3, mergée le 07/12/2026 sans review.
+
+### Analytics : comparer deux instruments au S&P 500
+
+Issue créée après coup pour documenter un travail déjà intégré par la PR #4.
+
+**Objectif :** mesurer si MSFT et GOOGL ont fait mieux que l'indice.
+
+- [x] trois séries alignées sur les mêmes dates
+- [x] base 100 qui démarre à 100 et rendements cohérents
+- [x] écart de performance de chaque instrument avec l'indice
+- [x] dates manquantes gérées et tests déterministes
+
+**Fichiers :** `src/analytics/performance.py`, `tests/test_analytics.py`.
+**Réalisée dans :** #4, mergée le 07/12/2026 sans review.
 
 ### Simplifier les couches données et analytics
 
