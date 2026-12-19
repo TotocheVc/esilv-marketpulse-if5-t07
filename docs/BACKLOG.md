@@ -15,11 +15,18 @@ Une fois l'Issue créée, remplacer « à créer » par son numéro et compléte
 | Issue | Tâche | Développeur | Reviewer | Statut |
 |---|---|---|---|---|
 | à créer | Simplifier les couches données et analytics | Dan (@rayzzen07) | Coéquipier 2 | Branche prête, PR à ouvrir |
-| à créer | Dashboard Dash | Coéquipier 2 | Dan (@rayzzen07) | À faire |
-| à créer | CI GitHub Actions | Coéquipier 3 | Dan (@rayzzen07) | À faire |
-| à créer | README final et version `v1.0.0` | Coéquipier 3 | Coéquipier 2 | À faire |
+| à créer | Compléter l'équipe et faire valider le cahier des charges | Dan (@rayzzen07) | Coéquipier 2 | À faire |
+| à créer | Dashboard : graphique des trois courbes | Coéquipier 2 | Dan (@rayzzen07) | À faire |
+| à créer | Dashboard : indicateurs de performance | Coéquipier 2 | Dan (@rayzzen07) | À faire |
+| à créer | Dashboard : choix de la période et de la métrique | Coéquipier 2 | Coéquipier 3 | À faire |
+| à créer | Dashboard : source des données et messages d'erreur | Coéquipier 3 | Coéquipier 2 | À faire |
+| à créer | CI : contrôle qualité et tests à chaque PR | Coéquipier 3 | Dan (@rayzzen07) | À faire |
+| à créer | Tests du dashboard | Coéquipier 2 | Coéquipier 3 | À faire |
+| à créer | README : installation, lancement et limites | Coéquipier 3 | Coéquipier 2 | À faire |
+| à créer | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Coéquipier 3 | À faire |
 
-À deux, le coéquipier 2 développe aussi la CI, et Dan développe le README, relu par le coéquipier 2.
+À deux, les tâches du coéquipier 3 sont partagées entre Dan et le coéquipier 2,
+et le reviewer est toujours l'autre personne.
 
 Le cahier des charges, la structure, les données et l'analytics (PR #1 à #4) ont été intégrés
 avant la mise en place de cette règle, sans Issue ni review. La première tâche
@@ -38,20 +45,63 @@ permet de faire relire le code des données et de l'analytics.
 **Fichiers :** `src/data/`, `src/analytics/`, `scripts/`, `tests/`. **Dépendances :** aucune.
 **Résultat vérifiable :** `pytest -q` passe.
 
-### Dashboard Dash
+### Compléter l'équipe et faire valider le cahier des charges
+
+**Objectif :** identifier les rôles et obtenir l'accord de l'intervenant sur l'indice et les deux instruments.
+
+- [ ] noms, comptes GitHub et rôles de tous les membres
+- [ ] choix `^GSPC`, `MSFT` et `GOOGL` validés par l'intervenant, avec la date
+- [ ] lien vers le backlog
+
+**Fichiers :** `docs/PROJECT_SCOPE.md`, `docs/BACKLOG.md`. **Dépendances :** aucune.
+**Résultat vérifiable :** le statut du cahier des charges passe de « Brouillon » à « Validé ».
+
+### Dashboard : graphique des trois courbes
 
 **Objectif :** comparer visuellement MSFT et GOOGL au S&P 500.
 
-- [ ] graphique des trois courbes en base 100
-- [ ] indicateurs de performance par instrument et pour l'indice
-- [ ] au moins un contrôle interactif (période ou métrique)
-- [ ] période, fréquence, unités et source des données affichées
-- [ ] message clair si les données sont absentes ou incomplètes
+- [ ] l'application Dash se lance en local
+- [ ] trois courbes en base 100 sur les dates communes
+- [ ] titre, légende, période, fréquence et unités affichés
 
-**Fichiers :** `src/app/`. **Dépendances :** la simplification doit être mergée.
+**Fichiers :** `src/app/`. **Dépendances :** simplification mergée.
 **Résultat vérifiable :** `python -m src.app.dashboard` ouvre la page sur http://127.0.0.1:8050.
 
-### CI GitHub Actions
+### Dashboard : indicateurs de performance
+
+**Objectif :** lire la performance de chaque série sans interpréter le graphique.
+
+- [ ] performance cumulée de MSFT, GOOGL et de l'indice
+- [ ] écart de chaque instrument avec l'indice, en points de %
+- [ ] valeurs issues de `summary_table`, sans recalcul dans le dashboard
+
+**Fichiers :** `src/app/`. **Dépendances :** graphique des trois courbes.
+**Résultat vérifiable :** les valeurs affichées sont celles de `summary_table`.
+
+### Dashboard : choix de la période et de la métrique
+
+**Objectif :** explorer les résultats sur une période plus courte ou avec une autre mesure.
+
+- [ ] choix de la période : 1, 3, 6 mois ou 1 an
+- [ ] choix entre base 100 et écart avec l'indice
+- [ ] la base 100 repart de 100 au début de la période choisie
+- [ ] les indicateurs suivent la période choisie
+
+**Fichiers :** `src/app/`. **Dépendances :** graphique et indicateurs.
+**Résultat vérifiable :** changer la période met à jour le graphique et les indicateurs.
+
+### Dashboard : source des données et messages d'erreur
+
+**Objectif :** ne jamais afficher un graphique faux ni confondre l'échantillon avec des données LIVE.
+
+- [ ] source affichée : LIVE ou ÉCHANTILLON
+- [ ] nombre de prix manquants par série affiché
+- [ ] message clair si les données sont absentes ou insuffisantes
+
+**Fichiers :** `src/app/`. **Dépendances :** graphique des trois courbes.
+**Résultat vérifiable :** sans fichier de données, la page affiche un message et ne plante pas.
+
+### CI : contrôle qualité et tests à chaque PR
 
 **Objectif :** vérifier automatiquement chaque Pull Request.
 
@@ -62,14 +112,36 @@ permet de faire relire le code des données et de l'analytics.
 **Fichiers :** `.github/workflows/`. **Dépendances :** aucune.
 **Résultat vérifiable :** les deux jobs sont verts sur une Pull Request.
 
-### README final et version v1.0.0
+### Tests du dashboard
 
-**Objectif :** permettre à quelqu'un d'extérieur de lancer le projet depuis un clone propre.
+**Objectif :** détecter une régression de l'affichage avant le merge.
 
-- [ ] installation, lancement et tests (terminal Linux)
+- [ ] le graphique contient trois courbes
+- [ ] un changement de période modifie les données affichées
+- [ ] le cas des données absentes est testé
+- [ ] aucun appel à Internet
+
+**Fichiers :** `tests/`. **Dépendances :** choix de la période et messages d'erreur.
+**Résultat vérifiable :** `pytest -q` passe, en local et dans la CI.
+
+### README : installation, lancement et limites
+
+**Objectif :** permettre à quelqu'un d'extérieur de lancer le projet.
+
+- [ ] installation, lancement et tests dans un terminal Linux
 - [ ] source des données et limites connues
 - [ ] lien vers `docs/PROJECT_SCOPE.md`
-- [ ] tag `v1.0.0` après le dernier merge
 
 **Fichiers :** `README.md`. **Dépendances :** dashboard et CI mergés.
-**Résultat vérifiable :** un membre suit le README dans un dossier vide et l'application se lance.
+**Résultat vérifiable :** un lecteur lance l'application en suivant seulement le README.
+
+### Vérification sur clone propre et version v1.0.0
+
+**Objectif :** livrer une version identifiable et reproductible.
+
+- [ ] clone, installation, tests et lancement réussis dans un dossier vide sous Linux
+- [ ] problèmes trouvés corrigés ou notés dans les limites
+- [ ] tag annoté `v1.0.0` sur `main`
+
+**Fichiers :** `README.md` si une correction est nécessaire. **Dépendances :** toutes les autres tâches.
+**Résultat vérifiable :** le tag `v1.0.0` est visible sur GitHub.
