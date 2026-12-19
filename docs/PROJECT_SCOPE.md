@@ -9,12 +9,14 @@
 
 ## 1. Équipe et rôles
 
-| Membre | Compte GitHub | Rôle principal | Rôle secondaire |
+| Membre | Compte GitHub | Développe | Relit |
 |---|---|---|---|
-| _À compléter_ (référent) | _@..._ | Couche données (`src/data`) | Reviewer analytics |
-| _À compléter_ | _@..._ | Analytics (`src/analytics`) | Reviewer dashboard |
-| _À compléter_ | _@..._ | Dashboard Dash (`src/app`) | Reviewer données |
-| _À compléter_ | _@..._ | CI, tests, README, release | Reviewer CI/tests |
+| Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics, version finale | Graphique du dashboard, CI |
+| _Coéquipier 2, à compléter_ | _@..._ | Dashboard : graphique et indicateurs | Données, simplification, période et métrique, README |
+| _Coéquipier 3, à compléter_ | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics, tests du dashboard |
+| _Coéquipier 4, à compléter_ | _@..._ | CI, tests du dashboard, README | Structure, indicateurs, messages d'erreur, version finale |
+
+Référent : _à compléter_. Le détail des tâches est dans [BACKLOG.md](BACKLOG.md).
 
 Le référent coordonne, mais n'est pas le développeur unique : chaque membre développe au moins une Issue et en relit au moins une autre.
 
