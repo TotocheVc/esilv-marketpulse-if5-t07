@@ -1,126 +1,103 @@
-"""Calculs de performance : indice de référence + deux instruments.
+"""Couche analytics : comparaison de MSFT et GOOGL avec le S&P 500.
 
-Entrée : DataFrame « large » produit par src/data/loader.py
-(index Date, une colonne de prix ajustés par ticker, NaN si manquant).
-
-Hypothèses :
-- comparaison uniquement sur les dates communes aux trois séries (pas d'interpolation) ;
-- rendements simples quotidiens r(t) = P(t) / P(t-1) - 1 ;
-- annualisation sur 252 jours de bourse.
+Chaque fonction reçoit le tableau de prix de la couche données
+(une ligne par date, une colonne par ticker) et applique une seule formule.
 """
-
-from __future__ import annotations
-
-from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
-TRADING_DAYS = 252
+TRADING_DAYS = 252  # nombre de jours de bourse dans une année
 
 
 class AnalyticsError(Exception):
-    """Données insuffisantes pour calculer une comparaison fiable."""
+    """Erreur levée quand il n'y a pas assez de données pour comparer."""
 
 
-@dataclass
-class AlignmentReport:
-    dates_total: int  # dates présentes dans au moins une série
-    dates_communes: int  # dates où les trois séries ont un prix
-    manquantes_par_serie: dict[str, int]  # dates absentes, par ticker
-
-    @property
-    def dates_retirees(self) -> int:
-        return self.dates_total - self.dates_communes
+def count_missing(prices):
+    """Nombre de dates sans prix, pour chaque série."""
+    return prices.isna().sum()
 
 
-def align_series(prices: pd.DataFrame) -> tuple[pd.DataFrame, AlignmentReport]:
-    """Garde uniquement les dates où toutes les séries ont un prix."""
-    if prices is None or prices.empty:
-        raise AnalyticsError("Aucune donnée de prix à comparer.")
+def align_series(prices):
+    """Garde uniquement les dates où les trois séries ont un prix.
 
-    prices = prices.sort_index()
-    aligned = prices.dropna(how="any")
-    report = AlignmentReport(
-        dates_total=int(prices.dropna(how="all").shape[0]),
-        dates_communes=int(aligned.shape[0]),
-        manquantes_par_serie={c: int(prices[c].isna().sum()) for c in prices.columns},
-    )
+    On n'invente aucune valeur : une date incomplète est retirée.
+    """
+    aligned = prices.dropna().sort_index()
     if len(aligned) < 2:
         raise AnalyticsError(
-            f"Seulement {len(aligned)} date(s) commune(s) aux {prices.shape[1]} séries : "
-            "comparaison impossible."
+            f"Seulement {len(aligned)} date(s) commune(s) aux séries : comparaison impossible."
         )
-    return aligned, report
+    return aligned
 
 
-def filter_period(prices: pd.DataFrame, start=None, end=None) -> pd.DataFrame:
-    """Restreint à [start, end] (bornes incluses, None = pas de borne)."""
-    out = prices.sort_index()
-    if start is not None:
-        out = out[out.index >= pd.Timestamp(start)]
-    if end is not None:
-        out = out[out.index <= pd.Timestamp(end)]
-    return out
+def filter_period(prices, start=None, end=None):
+    """Garde les dates entre start et end (incluses). None = pas de limite."""
+    return prices.sort_index().loc[start:end]
 
 
-def daily_returns(aligned: pd.DataFrame) -> pd.DataFrame:
-    """Rendements simples quotidiens ; la première date (sans veille) est retirée."""
-    return aligned.pct_change(fill_method=None).iloc[1:]
+def daily_returns(prices):
+    """Rendement quotidien : r(t) = P(t) / P(t-1) - 1.
 
-
-def rebase_100(aligned: pd.DataFrame) -> pd.DataFrame:
-    """Base 100 à la première date : B(t) = 100 * P(t) / P(t0)."""
-    return 100 * aligned / aligned.iloc[0]
-
-
-def cumulative_return(aligned: pd.DataFrame) -> pd.Series:
-    """Performance cumulée sur la période : P(T) / P(t0) - 1."""
-    return aligned.iloc[-1] / aligned.iloc[0] - 1
-
-
-def relative_performance(aligned: pd.DataFrame, benchmark: str) -> pd.Series:
-    """Écart de performance cumulée de chaque instrument vs l'indice (en décimal).
-
-    Ex. 0.05 = l'instrument a fait 5 points de % de mieux que l'indice.
+    La première date n'a pas de veille, donc pas de rendement : on la retire.
     """
-    perf = cumulative_return(aligned)
-    return (perf.drop(benchmark) - perf[benchmark]).rename("ecart_vs_indice")
+    returns = prices / prices.shift(1) - 1
+    return returns.iloc[1:]
 
 
-def relative_curve(aligned: pd.DataFrame, benchmark: str) -> pd.DataFrame:
-    """Écart de base 100 dans le temps (instrument - indice), en points de %."""
-    b100 = rebase_100(aligned)
-    return b100.drop(columns=benchmark).sub(b100[benchmark], axis=0)
+def rebase_100(prices):
+    """Base 100 : B(t) = 100 * P(t) / P(première date). Toutes les courbes partent de 100."""
+    return 100 * prices / prices.iloc[0]
 
 
-def annualized_volatility(aligned: pd.DataFrame) -> pd.Series:
-    return daily_returns(aligned).std(ddof=1) * np.sqrt(TRADING_DAYS)
+def cumulative_return(prices):
+    """Performance sur la période : P(dernière date) / P(première date) - 1."""
+    return prices.iloc[-1] / prices.iloc[0] - 1
 
 
-def max_drawdown(aligned: pd.DataFrame) -> pd.Series:
-    """Pire baisse depuis un plus haut précédent (valeur négative ou nulle)."""
-    return (aligned / aligned.cummax() - 1).min()
+def relative_performance(prices, benchmark):
+    """Performance de chaque série moins celle de l'indice.
+
+    Exemple : 0.05 = 5 points de % de mieux que l'indice (l'indice vaut 0).
+    """
+    perf = cumulative_return(prices)
+    return perf - perf[benchmark]
 
 
-def correlation_with(aligned: pd.DataFrame, benchmark: str) -> pd.Series:
-    """Corrélation des rendements quotidiens de chaque série avec l'indice."""
-    r = daily_returns(aligned)
-    return r.corrwith(r[benchmark])
+def relative_curve(prices, benchmark):
+    """Écart de base 100 avec l'indice, date par date (en points)."""
+    base = rebase_100(prices)
+    return base.sub(base[benchmark], axis=0)
 
 
-def summary_table(aligned: pd.DataFrame, benchmark: str) -> pd.DataFrame:
-    """Tableau des KPI, une ligne par ticker (indice compris)."""
-    table = pd.DataFrame(
+def annualized_volatility(prices):
+    """Volatilité annuelle : écart-type des rendements quotidiens x racine(252)."""
+    return daily_returns(prices).std() * np.sqrt(TRADING_DAYS)
+
+
+def max_drawdown(prices):
+    """Pire baisse depuis le plus haut précédent (ex. -0.30 = -30 %)."""
+    highest_so_far = prices.cummax()
+    return (prices / highest_so_far - 1).min()
+
+
+def correlation_with(prices, benchmark):
+    """Corrélation des rendements quotidiens de chaque série avec ceux de l'indice."""
+    returns = daily_returns(prices)
+    return returns.corrwith(returns[benchmark])
+
+
+def summary_table(prices, benchmark):
+    """Tableau des indicateurs, une ligne par série."""
+    return pd.DataFrame(
         {
-            "prix_debut": aligned.iloc[0],
-            "prix_fin": aligned.iloc[-1],
-            "performance": cumulative_return(aligned),
-            "ecart_vs_indice": relative_performance(aligned, benchmark),
-            "volatilite_annuelle": annualized_volatility(aligned),
-            "max_drawdown": max_drawdown(aligned),
-            "correlation_indice": correlation_with(aligned, benchmark),
+            "prix_debut": prices.iloc[0],
+            "prix_fin": prices.iloc[-1],
+            "performance": cumulative_return(prices),
+            "ecart_vs_indice": relative_performance(prices, benchmark),
+            "volatilite_annuelle": annualized_volatility(prices),
+            "max_drawdown": max_drawdown(prices),
+            "correlation_indice": correlation_with(prices, benchmark),
         }
     )
-    table.loc[benchmark, "ecart_vs_indice"] = 0.0
-    return table.loc[aligned.columns]
