@@ -23,7 +23,7 @@
 | #15 | Dashboard : source des données et messages d'erreur | Thomas | Victor | À faire |
 | #16 | CI : contrôle qualité et tests à chaque PR | Victor | Dan (@rayzzen07) | À faire |
 | #14 | README : installation, lancement et limites | Victor | Vishwaraj | À faire |
-| #17 | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Victor | À faire |
+| #17 | Vérification sur clone propre et version v1.0.0 | Vishwaraj | Dan (@rayzzen07) | À faire |
 
 L'équipe compte quatre membres : chacun développe et relit au moins une tâche.
 Si une tâche doit changer de responsable, on le note dans l'Issue et dans ce tableau.
