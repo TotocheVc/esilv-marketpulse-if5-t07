@@ -13,8 +13,8 @@
 |---|---|---|---|
 | Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics, version finale | Graphique du dashboard, CI |
 | Vishwaraj | _@..._ | Dashboard : graphique et indicateurs | Données, simplification, période et métrique, README |
-| Thomas | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics, tests du dashboard |
-| Victor | _@..._ | CI, tests du dashboard, README | Structure, indicateurs, messages d'erreur, version finale |
+| Thomas | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
+| Victor | _@..._ | CI, README | Structure, indicateurs, messages d'erreur, version finale |
 
 Référent : _à compléter_. Le détail des tâches est dans [BACKLOG.md](BACKLOG.md).
 

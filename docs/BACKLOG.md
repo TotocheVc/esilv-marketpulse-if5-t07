@@ -10,26 +10,22 @@
 
 ## Tâches
 
-Une fois l'Issue créée, remplacer « à créer » par son numéro et compléter les comptes GitHub.
-
 | Issue | Tâche | Développeur | Reviewer | Statut |
 |---|---|---|---|---|
 | #5 | Rédiger le cahier des charges initial | Dan (@rayzzen07) | Thomas (relecture après merge, à faire) | Fait, PR #1 |
 | #6 | Initialiser la structure du dépôt | Dan (@rayzzen07) | Victor (relecture après merge, à faire) | Fait, PR #2 |
-| #7 | Couche données : acquisition Yahoo et normalisation | Dan (@rayzzen07) | Vishwaraj (relecture après merge, à faire) | Fait, PR #3 |
+| #7 | Couche données : acquisition Yahoo et normalisation | Dan (@rayzzen07) | Vishwaraj (relecture faite) | Fait, PR #3 |
 | #8 | Analytics : comparer deux instruments au S&P 500 | Dan (@rayzzen07) | Thomas (relecture après merge, à faire) | Fait, PR #4 |
-| #9 | Simplifier les couches données et analytics | Dan (@rayzzen07) | Vishwaraj | En review, PR #10 |
-| à créer | Compléter l'équipe et faire valider le cahier des charges | Dan (@rayzzen07) | Thomas | À faire |
-| à créer | Dashboard : graphique des trois courbes | Vishwaraj | Dan (@rayzzen07) | À faire |
-| à créer | Dashboard : indicateurs de performance | Vishwaraj | Victor | À faire |
-| à créer | Dashboard : choix de la période et de la métrique | Thomas | Vishwaraj | À faire |
-| à créer | Dashboard : source des données et messages d'erreur | Thomas | Victor | À faire |
-| à créer | CI : contrôle qualité et tests à chaque PR | Victor | Dan (@rayzzen07) | À faire |
-| à créer | Tests du dashboard | Victor | Thomas | À faire |
-| à créer | README : installation, lancement et limites | Victor | Vishwaraj | À faire |
-| à créer | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Victor | À faire |
+| #9 | Simplifier les couches données et analytics | Dan (@rayzzen07) | Vishwaraj | Fait, PR #10 |
+| #11 | Dashboard : graphique des trois courbes | Vishwaraj | Dan (@rayzzen07) | Fait, PR #18 |
+| #12 | Dashboard : indicateurs de performance | Vishwaraj | Victor | En cours, PR #19 |
+| #13 | Dashboard : choix de la période et de la métrique | Thomas | Vishwaraj | À faire |
+| #15 | Dashboard : source des données et messages d'erreur | Thomas | Victor | À faire |
+| #16 | CI : contrôle qualité et tests à chaque PR | Victor | Dan (@rayzzen07) | À faire |
+| #14 | README : installation, lancement et limites | Victor | Vishwaraj | À faire |
+| #17 | Vérification sur clone propre et version v1.0.0 | Dan (@rayzzen07) | Victor | À faire |
 
-L'équipe compte quatre membres : chacun développe au moins deux tâches et en relit au moins deux.
+L'équipe compte quatre membres : chacun développe et relit au moins une tâche.
 Si une tâche doit changer de responsable, on le note dans l'Issue et dans ce tableau.
 
 Les quatre premières tâches (PR #1 à #4) ont été intégrées avant la mise en place de cette
@@ -102,17 +98,6 @@ Issue créée après coup pour documenter un travail déjà intégré par la PR 
 **Fichiers :** `src/data/`, `src/analytics/`, `scripts/`, `tests/`. **Dépendances :** aucune.
 **Résultat vérifiable :** `pytest -q` passe.
 
-### Compléter l'équipe et faire valider le cahier des charges
-
-**Objectif :** identifier les rôles et obtenir l'accord de l'intervenant sur l'indice et les deux instruments.
-
-- [ ] noms, comptes GitHub et rôles de tous les membres
-- [ ] choix `^GSPC`, `MSFT` et `GOOGL` validés par l'intervenant, avec la date
-- [ ] lien vers le backlog
-
-**Fichiers :** `docs/PROJECT_SCOPE.md`, `docs/BACKLOG.md`. **Dépendances :** aucune.
-**Résultat vérifiable :** le statut du cahier des charges passe de « Brouillon » à « Validé ».
-
 ### Dashboard : graphique des trois courbes
 
 **Objectif :** comparer visuellement MSFT et GOOGL au S&P 500.
@@ -168,18 +153,6 @@ Issue créée après coup pour documenter un travail déjà intégré par la PR 
 
 **Fichiers :** `.github/workflows/`. **Dépendances :** aucune.
 **Résultat vérifiable :** les deux jobs sont verts sur une Pull Request.
-
-### Tests du dashboard
-
-**Objectif :** détecter une régression de l'affichage avant le merge.
-
-- [ ] le graphique contient trois courbes
-- [ ] un changement de période modifie les données affichées
-- [ ] le cas des données absentes est testé
-- [ ] aucun appel à Internet
-
-**Fichiers :** `tests/`. **Dépendances :** choix de la période et messages d'erreur.
-**Résultat vérifiable :** `pytest -q` passe, en local et dans la CI.
 
 ### README : installation, lancement et limites
 
