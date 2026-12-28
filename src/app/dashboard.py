@@ -48,10 +48,67 @@ def build_figure(aligned):
     return fig
 
 
+def build_kpi_cards(summary):
+    """Construit les cartes KPI à partir de performance.summary_table (sans recalcul)."""
+    order = [config.INSTRUMENT_A, config.INSTRUMENT_B, config.BENCHMARK]
+    cards = []
+
+    for ticker in order:
+        row = summary.loc[ticker]
+        perf_text = f"{row['performance']:+.2%}"
+        if ticker == config.BENCHMARK:
+            spread_text = "—"
+        else:
+            spread_text = f"{row['ecart_vs_indice'] * 100:+.2f} pp"
+
+        vol_text = f"{row['volatilite_annuelle']:.2%}"
+        mdd_text = f"{row['max_drawdown']:.2%}"
+
+        cards.append(
+            html.Div(
+                id=f"kpi-{ticker}",
+                style={
+                    "flex": "1",
+                    "minWidth": "240px",
+                    "border": "1px solid #e5e7eb",
+                    "borderTop": f"4px solid {COLORS[ticker]}",
+                    "borderRadius": "8px",
+                    "padding": "16px",
+                    "backgroundColor": "#ffffff",
+                },
+                children=[
+                    html.H3(
+                        f"{config.LABELS[ticker]} ({ticker})",
+                        style={"marginTop": "0", "marginBottom": "10px", "fontSize": "16px"},
+                    ),
+                    html.P(
+                        f"Performance cumulée : {perf_text}",
+                        style={"margin": "4px 0", "fontWeight": "600", "fontSize": "18px"},
+                    ),
+                    html.P(
+                        f"Écart vs S&P 500 : {spread_text}",
+                        style={"margin": "4px 0", "color": "#374151"},
+                    ),
+                    html.P(
+                        f"Volatilité ann. : {vol_text} | Max drawdown : {mdd_text}",
+                        style={"margin": "8px 0 0 0", "fontSize": "13px", "color": "#6b7280"},
+                    ),
+                ],
+            )
+        )
+
+    return html.Div(
+        id="kpi-cards",
+        style={"display": "flex", "gap": "16px", "flexWrap": "wrap", "marginTop": "20px"},
+        children=cards,
+    )
+
+
 def create_app():
     """Charge les données et construit l'application Dash."""
     prices, _source = loader.load_prices()
     aligned = performance.align_series(prices)
+    summary = performance.summary_table(aligned, config.BENCHMARK)
 
     start_date = aligned.index.min().strftime("%d/%m/%Y")
     end_date = aligned.index.max().strftime("%d/%m/%Y")
@@ -81,6 +138,7 @@ def create_app():
                 style={"color": "#4b5563", "marginTop": "0", "marginBottom": "20px"},
             ),
             dcc.Graph(id="performance-chart", figure=build_figure(aligned)),
+            build_kpi_cards(summary),
         ],
     )
     return app
