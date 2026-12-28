@@ -4,7 +4,7 @@
 |---|---|
 | Groupe / équipe | IF5 — T07 |
 | Dépôt | https://github.com/TotocheVc/esilv-marketpulse-if5-t07 |
-| Version du document | 0.1 — 07/12/2026 |
+| Version du document | 0.2 — 28/12/2026 (équipe complétée) |
 | Statut | **Brouillon — à valider par l'intervenant** |
 
 ## 1. Équipe et rôles
@@ -12,9 +12,9 @@
 | Membre | Compte GitHub | Développe | Relit |
 |---|---|---|---|
 | Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics | Graphique du dashboard, CI, version finale |
-| Vishwaraj | _@..._ | Dashboard : graphique et indicateurs, version finale | Données, simplification, période et métrique, README |
-| Thomas | _@..._ | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
-| Victor | _@..._ | CI, README | Structure, indicateurs, messages d'erreur |
+| Vishwaraj Shabadi | @vishwarajshabadi | Dashboard : graphique et indicateurs, version finale | Données, simplification, période et métrique, README |
+| Thomas | @kratetom-coder | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
+| Victor Chauveau | @TotocheVc | CI, README | Structure, indicateurs, messages d'erreur |
 
 Référent : _à compléter_. Le détail des tâches est dans [BACKLOG.md](BACKLOG.md).
 
