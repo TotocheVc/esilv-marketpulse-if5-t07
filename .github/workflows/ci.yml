@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call: # permet à release.yml de relancer ces contrôles
 
 # Lecture seule : la CI n'écrit rien dans le dépôt et n'utilise aucun secret
 permissions:
