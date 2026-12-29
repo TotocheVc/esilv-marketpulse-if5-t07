@@ -1,0 +1,61 @@
+name: Release
+
+# Lancement à la main : onglet Actions > Release > Run workflow, depuis main
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version à publier, au format vX.Y.Z (exemple : v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency: release # jamais deux releases en même temps
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuser une autre branche que main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Le tag se crée seulement depuis main, pas depuis $GITHUB_REF_NAME."
+            exit 1
+          fi
+      - name: Vérifier le format de la version
+        run: |
+          if ! [[ "$VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Version invalide : $VERSION. Format attendu : vX.Y.Z, par exemple v1.0.0."
+            exit 1
+          fi
+      - name: Refuser un tag qui existe déjà
+        run: |
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$VERSION")" ]; then
+            echo "::error::Le tag $VERSION existe déjà."
+            exit 1
+          fi
+
+  ci:
+    needs: check
+    uses: ./.github/workflows/ci.yml # lint puis test
+
+  release:
+    needs: ci # ne tourne que si lint et test sont verts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # seul ce job peut pousser un tag
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Créer et pousser le tag annoté
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION" -m "Release $VERSION"
+          git push origin "$VERSION"
