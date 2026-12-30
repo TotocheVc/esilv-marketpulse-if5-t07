@@ -4,7 +4,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.app.dashboard import build_kpi_cards, create_app
+from src.analytics import performance
+from src.app.dashboard import (
+    build_figure,
+    build_kpi_cards,
+    build_results,
+    create_app,
+    select_period,
+)
 from src.data import config, loader
 
 INDEX = "^GSPC"
@@ -130,3 +137,53 @@ def test_app_opens_with_the_committed_sample(monkeypatch):
     text = open_page(monkeypatch, lambda: (loader.read_prices(config.SAMPLE_PRICES), "ÉCHANTILLON"))
     assert "251 dates communes, 0 date(s) retirée(s)" in text
     assert "Impossible" not in text
+
+
+# --- Choix de la période et de la métrique (issue #13) ---
+
+
+@pytest.fixture
+def one_year():
+    """Un an de prix fabriqués : l'indice gagne 1 par jour, MSFT gagne 2, GOOGL perd 1."""
+    dates = pd.bdate_range("2025-12-01", "2026-11-30")
+    days = np.arange(len(dates))
+    return pd.DataFrame(
+        {INDEX: 1000.0 + days, "MSFT": 1000.0 + 2 * days, "GOOGL": 1000.0 - days}, index=dates
+    )
+
+
+@pytest.mark.parametrize(
+    ("months", "first_day"),
+    [(1, "2026-10-30"), (3, "2026-08-31"), (6, "2026-06-01"), (12, "2025-12-01")],
+)
+def test_period_starts_n_months_before_the_last_date(one_year, months, first_day):
+    # Le 30/08 et le 30/05 tombent un week-end : on démarre au jour de bourse suivant
+    window = select_period(one_year, months)
+    assert window.index.min() == pd.Timestamp(first_day)
+    assert window.index.max() == pd.Timestamp("2026-11-30")
+
+
+@pytest.mark.parametrize("months", [1, 3, 6, 12])
+def test_base_100_restarts_at_100_for_each_period(one_year, months):
+    figure = build_figure(select_period(one_year, months), "base100")
+    assert [curve.y[0] for curve in figure.data] == pytest.approx([100, 100, 100])
+
+
+def test_spread_metric_agrees_with_the_kpi(one_year):
+    window = select_period(one_year, 3)
+    index_curve, msft_curve, _ = build_figure(window, "ecart").data
+    expected = performance.relative_performance(window, INDEX)["MSFT"] * 100
+    assert msft_curve.y[-1] == pytest.approx(expected)
+    assert set(index_curve.y) == {0.0}
+
+
+def test_kpis_follow_the_period(one_year):
+    # Sur 1 an, l'indice passe de 1000 à 1260 ; sur 1 mois, de 1239 à 1260
+    assert "Performance cumulée : +26.00%" in page_text(build_results(one_year, 12, "base100"))
+    assert "Performance cumulée : +1.69%" in page_text(build_results(one_year, 1, "base100"))
+
+
+def test_period_without_enough_dates_shows_a_message(prices):
+    far_apart = prices.iloc[[0, 1]].set_index(pd.to_datetime(["2026-01-05", "2026-11-30"]))
+    text = page_text(build_results(far_apart, 1, "base100"))
+    assert "Impossible d'afficher la comparaison" in text

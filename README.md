@@ -71,6 +71,6 @@ data/sample/     échantillon hors ligne
 
 - **Dividendes :** MSFT et GOOGL sont en clôture ajustée (dividendes inclus), alors que `^GSPC` est un indice de prix sans dividendes. L'écart est d'environ 1 à 1,5 % par an en faveur des actions ; il n'est pas corrigé.
 - **Dates :** seules les dates où les trois séries ont un prix sont gardées. Aucune valeur n'est inventée.
-- **Période :** elle est fixée dans `src/data/config.py`. Le choix de la période dans le dashboard est prévu dans l'issue #13.
+- **Période :** le dashboard affiche les 1, 3, 6 ou 12 derniers mois des données. La période téléchargée est fixée dans `src/data/config.py`.
 - **Yahoo Finance :** `yfinance` n'est pas une API officielle et peut cesser de fonctionner. L'échantillon reste alors disponible.
 - Le projet ne donne pas de conseil en investissement.
