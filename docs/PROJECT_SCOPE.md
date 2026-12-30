@@ -14,7 +14,7 @@
 |---|---|---|---|
 | Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics | Graphique du dashboard, CI, release, versions des dépendances |
 | Vishwaraj Shabadi | @vishwarajshabadi | Dashboard : graphique et indicateurs, version finale | Données, période et métrique, README |
-| Thomas | @kratetom-coder | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
+| Thomas Fornelli | @kratetom-coder | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
 | Victor Chauveau (référent) | @TotocheVc | CI, tests du dashboard, README, release | Structure, indicateurs, messages d'erreur |
 
 Référent : Victor Chauveau (@TotocheVc).
