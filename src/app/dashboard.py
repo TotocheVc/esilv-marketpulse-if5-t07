@@ -16,6 +16,8 @@ COLORS = {
     config.INSTRUMENT_B: "#dc2626",
 }
 
+TITLE = "MarketPulse — MSFT & GOOGL vs S&P 500"
+
 
 def build_figure(aligned):
     """Construit le graphique des trois courbes en base 100 sur les dates communes."""
@@ -104,23 +106,75 @@ def build_kpi_cards(summary):
     )
 
 
-def create_app():
-    """Charge les données et construit l'application Dash."""
-    prices, _source = loader.load_prices()
-    aligned = performance.align_series(prices)
-    summary = performance.summary_table(aligned, config.BENCHMARK)
-
+def build_period_text(aligned):
+    """Rappelle la période affichée, la fréquence et l'unité."""
     start_date = aligned.index.min().strftime("%d/%m/%Y")
     end_date = aligned.index.max().strftime("%d/%m/%Y")
-    subtitle = (
+    return html.P(
         f"Période : {start_date} → {end_date} | "
         "Fréquence : quotidienne | "
-        "Unité : Base 100 (clôtures ajustées, dates communes)"
+        "Unité : Base 100 (clôtures ajustées, dates communes)",
+        id="period-text",
+        style={"color": "#4b5563", "marginTop": "0", "marginBottom": "12px"},
     )
 
-    app = Dash(__name__)
-    app.title = "MarketPulse — MSFT & GOOGL vs S&P 500"
-    app.layout = html.Div(
+
+def build_source_label(source):
+    """Affiche d'où viennent les prix : vert pour Yahoo, orange pour l'échantillon."""
+    is_live = source.startswith("LIVE")
+    return html.P(
+        f"Source des données : {source}",
+        id="data-source",
+        style={
+            "display": "inline-block",
+            "margin": "0 0 16px 0",
+            "padding": "6px 12px",
+            "borderRadius": "6px",
+            "fontWeight": "600",
+            "color": "#166534" if is_live else "#9a3412",
+            "backgroundColor": "#dcfce7" if is_live else "#ffedd5",
+        },
+    )
+
+
+def build_quality_text(prices, aligned):
+    """Affiche les prix manquants par série et les dates retirées par l'alignement."""
+    missing = performance.count_missing(prices)
+    details = ", ".join(f"{config.LABELS[ticker]} : {missing[ticker]}" for ticker in config.TICKERS)
+    removed = len(prices) - len(aligned)
+    return html.P(
+        f"Qualité des données : {len(aligned)} dates communes, {removed} date(s) retirée(s). "
+        f"Prix manquants : {details}.",
+        id="data-quality",
+        style={"marginTop": "20px", "fontSize": "13px", "color": "#6b7280"},
+    )
+
+
+def build_error(error):
+    """Message affiché à la place du graphique quand les données sont inutilisables."""
+    return html.Div(
+        id="data-error",
+        style={
+            "border": "1px solid #fecaca",
+            "borderRadius": "8px",
+            "padding": "16px",
+            "backgroundColor": "#fef2f2",
+            "color": "#991b1b",
+        },
+        children=[
+            html.H3("Impossible d'afficher la comparaison", style={"marginTop": "0"}),
+            html.P(str(error)),
+            html.P(
+                "Supprimer data/raw/prices.csv pour revenir à l'échantillon, "
+                "ou relancer python scripts/download_data.py, puis redémarrer le dashboard."
+            ),
+        ],
+    )
+
+
+def build_page(content):
+    """Mise en page commune : le titre, puis le contenu."""
+    return html.Div(
         style={
             "maxWidth": "1080px",
             "margin": "0 auto",
@@ -128,18 +182,36 @@ def create_app():
             "fontFamily": "system-ui, -apple-system, sans-serif",
             "color": "#111827",
         },
-        children=[
-            html.H1(
-                "MarketPulse — MSFT & GOOGL vs S&P 500",
-                style={"marginBottom": "6px"},
-            ),
-            html.P(
-                subtitle,
-                style={"color": "#4b5563", "marginTop": "0", "marginBottom": "20px"},
-            ),
+        children=[html.H1(TITLE, style={"marginBottom": "6px"}), *content],
+    )
+
+
+def create_app():
+    """Charge les données et construit l'application Dash.
+
+    Si les données sont absentes, abîmées ou insuffisantes, la page affiche un
+    message clair à la place du graphique.
+    """
+    app = Dash(__name__)
+    app.title = TITLE
+
+    try:
+        prices, source = loader.load_prices()
+        aligned = performance.align_series(prices)
+    except (loader.DataError, performance.AnalyticsError, ValueError) as error:
+        # ValueError : pandas n'arrive pas à lire le CSV (fichier vide ou abîmé)
+        app.layout = build_page([build_error(error)])
+        return app
+
+    summary = performance.summary_table(aligned, config.BENCHMARK)
+    app.layout = build_page(
+        [
+            build_period_text(aligned),
+            build_source_label(source),
             dcc.Graph(id="performance-chart", figure=build_figure(aligned)),
             build_kpi_cards(summary),
-        ],
+            build_quality_text(prices, aligned),
+        ]
     )
     return app
 

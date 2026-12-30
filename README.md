@@ -44,6 +44,8 @@ python scripts/download_data.py
 
 Supprimer `data/raw/prices.csv` pour revenir à l'échantillon.
 
+Le dashboard affiche la source utilisée et le nombre de prix manquants par série. Si les données sont absentes ou insuffisantes, il affiche un message à la place du graphique.
+
 ## Tests et qualité
 
 ```bash
@@ -70,6 +72,5 @@ data/sample/     échantillon hors ligne
 - **Dividendes :** MSFT et GOOGL sont en clôture ajustée (dividendes inclus), alors que `^GSPC` est un indice de prix sans dividendes. L'écart est d'environ 1 à 1,5 % par an en faveur des actions ; il n'est pas corrigé.
 - **Dates :** seules les dates où les trois séries ont un prix sont gardées. Aucune valeur n'est inventée.
 - **Période :** elle est fixée dans `src/data/config.py`. Le choix de la période dans le dashboard est prévu dans l'issue #13.
-- **Source :** le dashboard n'indique pas encore s'il affiche l'échantillon ou les données Yahoo (issue #15).
 - **Yahoo Finance :** `yfinance` n'est pas une API officielle et peut cesser de fonctionner. L'échantillon reste alors disponible.
 - Le projet ne donne pas de conseil en investissement.
