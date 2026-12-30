@@ -14,9 +14,9 @@
 | Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics | Graphique du dashboard, CI, release, versions des dépendances |
 | Vishwaraj Shabadi | @vishwarajshabadi | Dashboard : graphique et indicateurs, version finale | Données, période et métrique, README |
 | Thomas | @kratetom-coder | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
-| Victor Chauveau | @TotocheVc | CI, tests du dashboard, README, release | Structure, indicateurs, messages d'erreur |
+| Victor Chauveau (référent) | @TotocheVc | CI, tests du dashboard, README, release | Structure, indicateurs, messages d'erreur |
 
-Référent : _à désigner_.
+Référent : Victor Chauveau (@TotocheVc).
 
 Le référent coordonne, mais n'est pas le développeur unique : chaque membre développe au moins une Issue et en relit au moins une autre.
 
