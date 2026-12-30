@@ -6,6 +6,7 @@
 | Dépôt | https://github.com/TotocheVc/esilv-marketpulse-if5-t07 |
 | Version du document | 0.2 — 30/12/2026 (équipe complétée) |
 | Statut | **En attente de validation par l'intervenant** |
+| Date de validation | 30/12/2026, minuit |
 
 ## 1. Équipe et rôles
 
