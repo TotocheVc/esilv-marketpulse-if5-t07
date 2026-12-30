@@ -4,17 +4,19 @@
 |---|---|
 | Groupe / équipe | IF5 — T07 |
 | Dépôt | https://github.com/TotocheVc/esilv-marketpulse-if5-t07 |
-| Version du document | 0.1 — 07/12/2026 |
-| Statut | **Brouillon — à valider par l'intervenant** |
+| Version du document | 0.2 — 30/12/2026 (équipe complétée) |
+| Statut | **En attente de validation par l'intervenant** |
 
 ## 1. Équipe et rôles
 
-| Membre | Compte GitHub | Rôle principal | Rôle secondaire |
+| Membre | Compte GitHub | Développe | Relit |
 |---|---|---|---|
-| _À compléter_ (référent) | _@..._ | Couche données (`src/data`) | Reviewer analytics |
-| _À compléter_ | _@..._ | Analytics (`src/analytics`) | Reviewer dashboard |
-| _À compléter_ | _@..._ | Dashboard Dash (`src/app`) | Reviewer données |
-| _À compléter_ | _@..._ | CI, tests, README, release | Reviewer CI/tests |
+| Dan Cohen-Scali | @rayzzen07 | Cahier des charges, structure, données, analytics | Graphique du dashboard, CI, release, versions des dépendances |
+| Vishwaraj Shabadi | @vishwarajshabadi | Dashboard : graphique et indicateurs, version finale | Données, période et métrique, README |
+| Thomas | @kratetom-coder | Dashboard : période, métrique, source et messages d'erreur | Cahier des charges, analytics |
+| Victor Chauveau | @TotocheVc | CI, tests du dashboard, README, release | Structure, indicateurs, messages d'erreur |
+
+Référent : _à désigner_.
 
 Le référent coordonne, mais n'est pas le développeur unique : chaque membre développe au moins une Issue et en relit au moins une autre.
 
@@ -105,7 +107,7 @@ data/sample/     échantillon CSV hors ligne
 ## 8. Backlog
 
 Les Issues GitHub constituent le backlog : https://github.com/TotocheVc/esilv-marketpulse-if5-t07/issues
-Leur contenu initial est décrit dans [`docs/BACKLOG.md`](BACKLOG.md). Chaque Issue indique l'objectif, les critères d'acceptation, le développeur, le reviewer et le résultat vérifiable.
+Chaque Issue indique l'objectif, les critères d'acceptation, le développeur, le reviewer et le résultat vérifiable.
 
 ## 9. Lancement et tests (cible)
 
